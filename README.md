@@ -1,77 +1,25 @@
-# Учебный планер студента
+# Student Schedule
 
-MVP клиентской части веб-приложения для планирования учебного расписания студента. Проект подготовлен для курсовой работы по дисциплине "Фронтенд-разработка" и демонстрирует работу с расписанием без обязательного запуска backend.
+Веб-приложение для планирования учебного расписания студента.
 
-## Технологии
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- App Router
-- localStorage для автономного демо-режима
-
-## Возможности
-
-- просмотр расписания студента;
-- группировка занятий по дням недели;
-- фильтрация расписания по дню недели;
-- добавление нового занятия;
-- редактирование существующего занятия;
-- удаление занятия с подтверждением;
-- просмотр подробной информации о занятии;
-- базовая валидация формы;
-- проверка пересечения занятий по времени в рамках одного дня;
-- сортировка занятий внутри дня по времени начала;
-- индикатор режима работы: "API-режим" или "Демо-режим".
-
-## Структура проекта
-
-```text
-src/
-  app/
-    page.tsx
-    schedule/
-      page.tsx
-      new/page.tsx
-      [id]/page.tsx
-      [id]/edit/page.tsx
-  entities/
-    lesson/
-      model/types.ts
-      ui/LessonCard.tsx
-      ui/LessonForm.tsx
-  features/
-    schedule/
-      ui/DayFilter.tsx
-      ui/ScheduleList.tsx
-  shared/
-    api/scheduleApi.ts
-    constants/days.ts
-    constants/lessonTypes.ts
-    mock/lessons.ts
-    mock/mockScheduleStorage.ts
-    ui/
-```
-
-## Запуск
+## Запуск локально
 
 ```bash
 npm install
 npm run dev
 ```
 
-После запуска приложение доступно по адресу:
+Приложение откроется на:
 
 ```text
 http://localhost:3000
 ```
 
-Для production-проверки:
+## Проверка
 
 ```bash
+npm run lint
 npm run build
-npm run start
 ```
 
 ## Переменные окружения
@@ -82,40 +30,60 @@ npm run start
 NEXT_PUBLIC_API_URL=http://localhost:8080
 ```
 
-Если переменная задана, приложение сначала пытается работать с backend API:
+Если API недоступен, приложение использует локальные данные в браузере.
 
-- `GET /api/schedule`
-- `GET /api/schedule/:id`
-- `POST /api/schedule`
-- `PUT /api/schedule/:id`
-- `DELETE /api/schedule/:id`
+## Docker
 
-## Fallback на mock-данные
-
-Если backend API недоступен или `NEXT_PUBLIC_API_URL` не задан, приложение автоматически переходит в демо-режим.
-
-Демо-режим использует `localStorage` по ключу:
-
-```text
-student_schedule_mock_lessons
+```bash
+docker build -t victor1794/stud-schedule-frontend:latest .
+docker run -p 3000:3000 --env NEXT_PUBLIC_API_URL=http://localhost:8080 victor1794/stud-schedule-frontend:latest
 ```
 
-При первом запуске хранилище инициализируется стартовыми занятиями из `src/shared/mock/lessons.ts`. Добавление, редактирование и удаление обновляют `localStorage`, поэтому изменения сохраняются после перезагрузки страницы. Если данные в `localStorage` отсутствуют или повреждены, приложение заново инициализирует стартовый набор занятий.
+## Docker Compose
 
-## Страницы
+```bash
+docker compose build
+docker compose up -d
+docker compose logs -f
+docker compose down
+```
 
-- `/` - главная страница с описанием приложения;
-- `/schedule` - расписание с фильтром, группировкой и индикатором режима;
-- `/schedule/new` - создание занятия;
-- `/schedule/[id]` - подробная карточка занятия;
-- `/schedule/[id]/edit` - редактирование занятия.
+## Docker Swarm
 
-## Что показать на защите
+```bash
+docker swarm init
+docker stack deploy -c stack.yml student_schedule
+docker service ls
+docker stack services student_schedule
+docker service logs student_schedule_frontend
+```
 
-- архитектуру проекта и разделение на `app`, `entities`, `features`, `shared`;
-- работу CRUD-сценариев без backend в демо-режиме;
-- fallback с backend API на localStorage;
-- бейдж режима работы;
-- валидацию формы и предупреждение о пересечении занятий;
-- сортировку занятий по времени внутри каждого дня;
-- адаптивный интерфейс на desktop и mobile.
+## GitHub Actions
+
+Workflow находится в `.github/workflows/deploy.yml`.
+
+При push в `main` он:
+
+- проверяет проект;
+- собирает Docker-образ;
+- публикует образ в Docker Hub;
+- копирует `stack.yml` на сервер;
+- обновляет Docker Swarm stack.
+
+Нужные GitHub Secrets:
+
+```text
+DOCKER_USERNAME
+DOCKER_PASSWORD
+SERVER_HOST
+SERVER_USER
+SERVER_SSH_KEY
+```
+
+## Nginx
+
+Пример reverse proxy:
+
+```text
+deploy/nginx/student-schedule.conf
+```

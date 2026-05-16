@@ -22,7 +22,7 @@ export function DayFilter({ value, onChange }: DayFilterProps) {
             onClick={() => onChange(day)}
             className={`whitespace-nowrap rounded-full border px-4 py-2 font-[var(--font-text)] text-sm font-extrabold transition ${
               isActive
-                ? "border-teal-700 bg-teal-700 text-white"
+                ? "border-teal-700 bg-teal-700 !text-white hover:!text-white"
                 : "border-slate-200 bg-white/80 text-slate-700 hover:border-teal-300"
             }`}
           >

@@ -11,7 +11,7 @@ export const mockLessons: Lesson[] = [
     endTime: "10:30",
     type: "Лекция",
     group: "ИКБО-12-24",
-    note: "Тема: React и Next.js",
+    note: "Тема: интерфейсы личного кабинета студента",
   },
   {
     id: "2",

@@ -5,16 +5,14 @@ import { useSearchParams } from "next/navigation";
 import type { Lesson } from "@/entities/lesson/model/types";
 import { ScheduleList } from "@/features/schedule/ui/ScheduleList";
 import { ALL_DAYS_FILTER, type DayFilterValue } from "@/shared/constants/days";
-import { getSchedule, type ScheduleDataSource } from "@/shared/api/scheduleApi";
+import { getSchedule } from "@/shared/api/scheduleApi";
 import { Button } from "@/shared/ui/Button";
 import { DayFilter } from "@/features/schedule/ui/DayFilter";
-import { ModeBadge } from "@/shared/ui/ModeBadge";
 import { PageShell } from "@/shared/ui/PageShell";
 
 function SchedulePageContent() {
   const searchParams = useSearchParams();
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [dataSource, setDataSource] = useState<ScheduleDataSource>("mock");
   const [dayFilter, setDayFilter] = useState<DayFilterValue>(ALL_DAYS_FILTER);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +24,6 @@ function SchedulePageContent() {
         setError(null);
         const schedule = await getSchedule();
         setLessons(schedule.lessons);
-        setDataSource(schedule.source);
       } catch {
         setError("Не удалось загрузить расписание");
       } finally {
@@ -62,13 +59,10 @@ function SchedulePageContent() {
           <p className="mb-2 font-[var(--font-text)] text-sm font-extrabold uppercase tracking-[0.16em] text-teal-800">
             Расписание студента
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-4xl font-extrabold text-slate-950">Учебная неделя</h1>
-            <ModeBadge source={dataSource} />
-          </div>
+          <h1 className="text-4xl font-extrabold text-slate-950">Учебная неделя</h1>
           <p className="mt-3 max-w-2xl font-[var(--font-text)] text-base font-semibold leading-7 text-slate-600">
-            Просматривайте пары по дням, фильтруйте расписание и управляйте занятиями через
-            подготовленный API-слой.
+            Просматривайте пары по дням, быстро находите нужную аудиторию и держите
+            учебные планы под рукой.
           </p>
         </div>
         <Button href="/schedule/new">Добавить занятие</Button>

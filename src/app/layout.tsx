@@ -16,7 +16,7 @@ const text = Manrope({
 
 export const metadata: Metadata = {
   title: "Учебный планер",
-  description: "MVP клиентской части приложения для планирования учебного расписания студента.",
+  description: "Сервис для планирования учебного расписания студента.",
 };
 
 export default function RootLayout({
