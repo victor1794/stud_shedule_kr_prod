@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: victor1794/stud-schedule-frontend:latest
+    image: vicvcla/stud-schedule-frontend:latest
     ports:
       - "3000:3000"
     environment:

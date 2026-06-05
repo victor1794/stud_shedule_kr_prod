@@ -6,7 +6,7 @@ on:
       - main
 
 env:
-  IMAGE_NAME: victor1794/stud-schedule-frontend:latest
+  IMAGE_NAME: vicvcla/stud-schedule-frontend:latest
   DEPLOY_DIR: ~/student-schedule
   STACK_NAME: student_schedule
 
@@ -71,5 +71,5 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
             cd ~/student-schedule
-            docker pull victor1794/stud-schedule-frontend:latest
+            docker pull vicvcla/stud-schedule-frontend:latest
             docker stack deploy -c stack.yml student_schedule
