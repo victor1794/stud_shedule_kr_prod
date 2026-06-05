@@ -8,7 +8,6 @@ on:
 env:
   IMAGE_NAME: vicvcla/stud-schedule-frontend:latest
   DEPLOY_DIR: ~/student-schedule
-  STACK_NAME: student_schedule
 
 jobs:
   deploy:
@@ -54,16 +53,16 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: mkdir -p ~/student-schedule
 
-      - name: Copy Swarm stack file
+      - name: Copy Docker Compose file
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          source: stack.yml
+          source: docker-compose.yml
           target: ~/student-schedule
 
-      - name: Deploy Docker Swarm stack
+      - name: Deploy Docker Compose service
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -71,5 +70,5 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
             cd ~/student-schedule
-            docker pull vicvcla/stud-schedule-frontend:latest
-            docker stack deploy -c stack.yml student_schedule
+            docker compose pull frontend
+            docker compose up -d --no-build frontend
